@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>今日鼓励语</title>
+  <style>
+    body{font-family:"Microsoft Yahei",Arial,sans-serif;background:#f7f7f7;padding:20px;margin:0}
+    .box{background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,0.1)}
+    h2{margin:0 0 10px;color:#333}
+    #msg{font-size:18px;color:#555}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>今日鼓励语</h2>
+    <div id="msg">正在加载中...</div>
+  </div>
+
+  <script>
+    function render(data) {
+      const msg = data && data.message ? data.message : '加载失败';
+      document.getElementById('msg').innerText = msg;
+    }
+
+    (function(){
+      const s = document.createElement('script');
+      // ⚠️ 替换成你自己的 Apps Script 部署地址：
+      s.src = 'https://script.google.com/macros/s/AKfycbzTTY7TnDGgpckAPqYfiijRvllUrxZ05cyKPfpuIuu6Pxbddn1BVHc5axN9z3evY-8E/exec';
+      s.onerror = () => document.getElementById('msg').innerText = '网络错误';
+      document.head.appendChild(s);
+    })();
+  </script>
+</body>
+</html>
